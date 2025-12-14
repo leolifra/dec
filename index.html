@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Rehan H</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #000000, #1a1a1a);
+            color: #FFD700; /* Gold */
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        /* Confetti Animation */
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #FFD700;
+            border-radius: 50%;
+            animation: fall 5s linear infinite;
+        }
+        .confetti-piece:nth-child(odd) { animation-delay: -1s; }
+        .confetti-piece:nth-child(even) { animation-delay: -2s; }
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #FFD700;
+            text-shadow: 0 0 20px #FFD700, 0 0 40px #FFD700;
+            animation: glow 2s ease-in-out infinite alternate;
+            margin: 0;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #FFD700, 0 0 40px #FFD700; }
+            to { text-shadow: 0 0 30px #FFD700, 0 0 60px #FFD700; }
+        }
+        /* Quote Sections */
+        .quote-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        .quote-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .quote {
+            font-size: 2rem;
+            font-style: italic;
+            color: #FFD700;
+            text-align: center;
+            max-width: 800px;
+            border-left: 5px solid #DC143C; /* Red accent */
+            padding-left: 20px;
+        }
+        /* Surprise Section */
+        .surprise {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        .surprise.visible {
+            opacity: 1;
+            transform: scale(1);
+            animation: heartPulse 2s infinite;
+        }
+        .surprise-message {
+            font-size: 2.5rem;
+            color: #FFD700;
+            text-align: center;
+            background: linear-gradient(45deg, #DC143C, #FFD700);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+        }
+        @keyframes heartPulse {
+            0%, 100% { box-shadow: 0 0 50px rgba(255, 215, 0, 0.5); }
+            50% { box-shadow: 0 0 100px rgba(255, 215, 0, 0.8); }
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .quote { font-size: 1.5rem; }
+            .surprise-message { font-size: 2rem; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Confetti Background -->
+    <div class="confetti">
+        <div class="confetti-piece" style="left: 10%; animation-duration: 4s;"></div>
+        <div class="confetti-piece" style="left: 20%; animation-duration: 5s;"></div>
+        <div class="confetti-piece" style="left: 30%; animation-duration: 6s;"></div>
+        <div class="confetti-piece" style="left: 40%; animation-duration: 4.5s;"></div>
+        <div class="confetti-piece" style="left: 50%; animation-duration: 5.5s;"></div>
+        <div class="confetti-piece" style="left: 60%; animation-duration: 6.5s;"></div>
+        <div class="confetti-piece" style="left: 70%; animation-duration: 4.8s;"></div>
+        <div class="confetti-piece" style="left: 80%; animation-duration: 5.2s;"></div>
+        <div class="confetti-piece" style="left: 90%; animation-duration: 6.2s;"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Happy Birthday, Rehan</h1>
+        </div>
+    </section>
+
+    <!-- Quote Sections -->
+    <section class="quote-section" id="quote1">
+        <div class="container">
+            <p class="quote">"You are my today and all of my tomorrows." </p>
+        </div>
+    </section>
+
+    <section class="quote-section" id="quote2">
+        <div class="container">
+            <p class="quote">"In your eyes, I found my paradise." </p>
+        </div>
+    </section>
+
+    <section class="quote-section" id="quote3">
+        <div class="container">
+            <p class="quote">"Every love story is beautiful, but ours is my favorite." </p>
+        </div>
+    </section>
+
+    <!-- Surprise Section -->
+    <section class="surprise" id="surprise">
+        <div class="container">
+            <div class="surprise-message">
+                Surprise, Rehan ! You've always been the light in my darkest days. Here's to many more adventures together. I love you endlessly. 💖
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Intersection Observer for scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe quote and surprise sections
+        document.querySelectorAll('.quote-section, .surprise').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
+
